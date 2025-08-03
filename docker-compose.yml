@@ -1,0 +1,8 @@
+services:
+  stt-client:
+    build: .
+    container_name: partii-client
+    network_mode: host
+    tty: true
+    stdin_open: true
+    command: python partii-client-record-microphone.py 5TrNPQZoA4c55Fu74HULDobvf8tkKMCY

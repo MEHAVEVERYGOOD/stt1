@@ -1,0 +1,63 @@
+syntax = "proto3";
+
+enum StatusCode {
+    Ok = 0;
+    Failed = 1;
+}
+
+enum AudioDataType {
+    SPEECH = 0;
+    END = 1;
+}
+
+enum ResultType {
+    PARTIAL = 0;
+    RESULT = 1;
+    FINISHED = 2;
+}
+
+message AudioData {
+    bytes ByteChunk = 1;
+    int32 Bytelen = 2;
+    AudioDataType Datatype = 3;
+}
+
+message PhoneResult {
+    int32 phoneNumber = 1;
+    string phone = 2;
+    float confidence = 3;
+    float startTime = 4;
+    float endTime = 5;
+}
+
+message WordResult {
+    int32 wordNumber = 1;
+    string word = 2;
+    float confidence = 3;
+    float startTime = 4;
+    float endTime = 5;
+    repeated PhoneResult phones = 6;
+}
+
+message TranscriptionResult {
+    StatusCode Status = 1;
+    ResultType sentenceType = 2;
+    int32 sentenceNumber = 3;
+    string transcript = 4;
+    float confidence = 5;
+    float startTime = 6;
+    float endTime = 7;
+    repeated WordResult words = 8;
+}
+
+message EmptyMsg {
+}
+
+message AvailableMsg {
+    int32 Available = 1;
+}
+
+service Transcription {
+    rpc LiveTranscribe(stream AudioData) returns (stream TranscriptionResult);
+    rpc GetAvailable(EmptyMsg) returns (AvailableMsg);
+}
